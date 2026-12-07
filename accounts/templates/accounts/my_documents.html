@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TrustVault - My Documents</title>
+</head>
+<body>
+
+    <h1>TrustVault</h1>
+    <h2>My Documents</h2>
+
+    <a href="{% url 'upload_document' %}">Upload New Document</a>
+
+    <hr>
+
+    {% if documents %}
+        <h3>Your Uploaded Documents</h3>
+
+        {% for document in documents %}
+            <div>
+                <h4>{{ document.title }}</h4>
+                <p>Uploaded: {{ document.uploaded_at }}</p>
+            </div>
+            <hr>
+        {% endfor %}
+
+    {% else %}
+        <p>You haven't uploaded any documents yet.</p>
+    {% endif %}
+
+</body>
+</html>
