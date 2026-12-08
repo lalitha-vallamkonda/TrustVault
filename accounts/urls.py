@@ -11,6 +11,7 @@ urlpatterns = [
         ),
         name='login'
     ),
+    path('register/', views.register, name='register'),
 
     path('upload/', views.upload_document, name='upload_document'),
 
@@ -44,4 +45,5 @@ urlpatterns = [
     views.shared_with_me,
     name='shared_with_me'
 ),
+
 ]

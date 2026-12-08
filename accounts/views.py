@@ -1,3 +1,6 @@
+from django.contrib.auth import login
+from .forms import RegisterForm
+
 from .models import Document, DocumentPermission, AuditLog, User
 from pathlib import Path
 import mimetypes
@@ -235,4 +238,21 @@ def shared_with_me(request):
     return render(request, "accounts/shared_with_me.html", {
         "permissions": permissions
     })
+
+def register(request):
+    if request.method == "POST":
+        form = RegisterForm(request.POST)
+
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect("my_documents")
+    else:
+        form = RegisterForm()
+
+    return render(
+        request,
+        "accounts/register.html",
+        {"form": form}
+    )
 

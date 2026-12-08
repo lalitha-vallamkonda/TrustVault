@@ -147,6 +147,22 @@
             font-size: 12px;
             margin-top: 35px;
         }
+        .register-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #1d4ed8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
 
         @media (max-width: 650px) {
             .container {
@@ -202,6 +218,10 @@
 
             <button type="submit">Sign In →</button>
         </form>
+        <p class="register-link">
+    New to TrustVault?
+    <a href="{% url 'register' %}">Create an account</a>
+</p>
 
         <div class="footer">
             © 2026 TrustVault. Secure Document Management.
