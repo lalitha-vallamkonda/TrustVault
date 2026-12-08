@@ -155,3 +155,13 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = 'DENY'
+
+# Supabase private document storage
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+SUPABASE_BUCKET = "trustvault-documents"
+
+if SUPABASE_URL and SUPABASE_KEY:
+    STORAGES["default"] = {
+        "BACKEND": "accounts.storage.SupabaseStorage",
+    }
