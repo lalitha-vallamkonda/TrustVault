@@ -84,7 +84,7 @@ def view_document(request, document_id):
     has_permission = DocumentPermission.objects.filter(
         document=document,
         user=request.user,
-        permission='view'
+        permission__in=["view", "download"]
     ).exists()
 
     if not is_owner and not has_permission:
