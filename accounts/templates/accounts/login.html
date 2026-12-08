@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TrustVault - Login</title>
+</head>
+<body>
+    <h1>TrustVault</h1>
+    <h2>User Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>

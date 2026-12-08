@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TrustVault - Shared With Me</title>
+</head>
+<body>
+    <h1>TrustVault</h1>
+    <h2>Documents Shared With Me</h2>
+
+    <a href="{% url 'my_documents' %}">My Documents</a>
+
+    <hr>
+
+    {% for item in permissions %}
+        <div>
+            <h3>{{ item.document.title }}</h3>
+            <p>Shared by: {{ item.document.owner.username }}</p>
+            <p>Permission: {{ item.permission }}</p>
+
+            <a href="{% url 'view_document' item.document.id %}">
+                View Document
+            </a>
+
+            {% if item.permission == 'download' %}
+                |
+                <a href="{% url 'download_document' item.document.id %}">
+                    Download Document
+                </a>
+            {% endif %}
+        </div>
+        <hr>
+    {% empty %}
+        <p>No documents have been shared with you yet.</p>
+    {% endfor %}
+</body>
+</html>

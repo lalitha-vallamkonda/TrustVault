@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TrustVault - Share Document</title>
+</head>
+<body>
+    <h1>TrustVault</h1>
+    <h2>Share Document</h2>
+
+    <h3>{{ document.title }}</h3>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Recipient Username:</label><br>
+        <input type="text" name="username" required>
+
+        <br><br>
+
+        <label>Permission:</label><br>
+        <select name="permission" required>
+            <option value="view">View Only</option>
+            <option value="download">Download</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Share Document</button>
+    </form>
+
+    <br>
+
+    <a href="{% url 'my_documents' %}">Back to My Documents</a>
+</body>
+</html>

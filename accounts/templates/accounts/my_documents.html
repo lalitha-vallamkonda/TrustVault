@@ -5,25 +5,46 @@
     <title>TrustVault - My Documents</title>
 </head>
 <body>
-
     <h1>TrustVault</h1>
     <h2>My Documents</h2>
 
     <a href="{% url 'upload_document' %}">Upload New Document</a>
+    |
+    <a href="{% url 'shared_with_me' %}">Shared With Me</a>
 
     <hr>
 
     {% if documents %}
-        <h3>Your Uploaded Documents</h3>
-
         {% for document in documents %}
             <div>
-                <h4>{{ document.title }}</h4>
+                <h3>{{ document.title }}</h3>
                 <p>Uploaded: {{ document.uploaded_at }}</p>
+
+                <a href="{% url 'view_document' document.id %}">View Document</a>
+                |
+                <a href="{% url 'download_document' document.id %}">Download Document</a>
+                |
+                <a href="{% url 'share_document' document.id %}">Share Document</a>
+
+                <h4>Users with access:</h4>
+
+                {% for permission in document.permissions.all %}
+                    <p>
+                        {{ permission.user.username }}
+                        — {{ permission.permission }}
+                    </p>
+
+                    <form method="POST"
+                          action="{% url 'revoke_access' document.id permission.user.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Revoke Access</button>
+                    </form>
+                {% empty %}
+                    <p>This document has not been shared yet.</p>
+                {% endfor %}
             </div>
             <hr>
         {% endfor %}
-
     {% else %}
         <p>You haven't uploaded any documents yet.</p>
     {% endif %}
