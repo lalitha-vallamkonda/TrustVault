@@ -1,37 +1,345 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>TrustVault - Shared With Me</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustVault | Shared With Me</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #0f172a;
+            color: white;
+            padding: 19px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            color: #dbeafe;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 29px;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .summary {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .summary-icon {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 25px;
+        }
+
+        .summary h2 {
+            font-size: 25px;
+            color: #0f172a;
+        }
+
+        .summary p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 17px;
+            color: #0f172a;
+        }
+
+        .document-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 17px;
+            box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+        }
+
+        .document-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .document-header h3 {
+            font-size: 19px;
+            color: #0f172a;
+        }
+
+        .permission {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .view-only {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .download-access {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .info {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .info strong {
+            color: #334155;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .view-btn {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: #1e40af;
+        }
+
+        .download-btn {
+            background: #ecfdf5;
+            color: #047857;
+        }
+
+        .download-btn:hover {
+            background: #d1fae5;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 60px 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .empty .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty h3 {
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                margin-left: 0;
+                margin-right: 15px;
+            }
+
+            .document-card {
+                padding: 18px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>TrustVault</h1>
-    <h2>Documents Shared With Me</h2>
 
-    <a href="{% url 'my_documents' %}">My Documents</a>
+<nav class="navbar">
+    <div class="brand">🔐 TrustVault</div>
 
-    <hr>
+    <div class="nav-links">
+        <a href="{% url 'my_documents' %}">My Documents</a>
+        <a href="{% url 'shared_with_me' %}">Shared With Me</a>
+        <a href="{% url 'upload_document' %}">Upload</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="heading">
+        <h1>Shared With Me</h1>
+        <p>Access documents that other users have securely shared with you.</p>
+    </div>
+
+    <div class="summary">
+        <div class="summary-icon">📂</div>
+        <div>
+            <h2>{{ permissions|length }}</h2>
+            <p>Documents Shared With You</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Available Documents</h2>
 
     {% for item in permissions %}
-        <div>
-            <h3>{{ item.document.title }}</h3>
-            <p>Shared by: {{ item.document.owner.username }}</p>
-            <p>Permission: {{ item.permission }}</p>
 
-            <a href="{% url 'view_document' item.document.id %}">
-                View Document
-            </a>
+        <div class="document-card">
 
-            {% if item.permission == 'download' %}
-                |
-                <a href="{% url 'download_document' item.document.id %}">
-                    Download Document
+            <div class="document-header">
+                <h3>📄 {{ item.document.title }}</h3>
+
+                {% if item.permission == 'download' %}
+                    <span class="permission download-access">
+                        Download Access
+                    </span>
+                {% else %}
+                    <span class="permission view-only">
+                        View Only
+                    </span>
+                {% endif %}
+            </div>
+
+            <p class="info">
+                Shared by:
+                <strong>{{ item.document.owner.username }}</strong>
+            </p>
+
+            <p class="info">
+                Permission:
+                <strong>{{ item.permission|title }}</strong>
+            </p>
+
+            <div class="actions">
+
+                <a class="btn view-btn"
+                   href="{% url 'view_document' item.document.id %}">
+                    View Document →
                 </a>
-            {% endif %}
+
+                {% if item.permission == 'download' %}
+                    <a class="btn download-btn"
+                       href="{% url 'download_document' item.document.id %}">
+                        Download Document
+                    </a>
+                {% endif %}
+
+            </div>
+
         </div>
-        <hr>
+
     {% empty %}
-        <p>No documents have been shared with you yet.</p>
+
+        <div class="empty">
+            <div class="icon">📭</div>
+            <h3>No Documents Shared Yet</h3>
+            <p>When someone shares a document with you, it will appear here.</p>
+
+            <a class="back-btn" href="{% url 'my_documents' %}">
+                Back to My Documents
+            </a>
+        </div>
+
     {% endfor %}
+
+</main>
+
+<footer class="footer">
+    © 2026 TrustVault | Secure Document Management Platform
+</footer>
+
 </body>
 </html>

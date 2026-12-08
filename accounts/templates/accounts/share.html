@@ -1,40 +1,308 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>TrustVault - Share Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustVault | Share Document</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #0f172a;
+            color: white;
+            padding: 19px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-links a {
+            color: #dbeafe;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 27px;
+        }
+
+        .heading h1 {
+            font-size: 29px;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .share-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(15,23,42,0.05);
+        }
+
+        .document-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            padding: 17px;
+            border-radius: 10px;
+            margin-bottom: 28px;
+        }
+
+        .document-icon {
+            font-size: 32px;
+        }
+
+        .document-box h3 {
+            color: #1e3a8a;
+            font-size: 16px;
+            margin-bottom: 4px;
+            overflow-wrap: anywhere;
+        }
+
+        .document-box p {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+        }
+
+        .help-text {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .share-btn {
+            width: 100%;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .share-btn:hover {
+            background: #1e40af;
+        }
+
+        .security-note {
+            background: #f0fdf4;
+            border: 1px solid #dcfce7;
+            color: #166534;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 24px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 23px;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                margin-left: 0;
+                margin-right: 15px;
+            }
+
+            .share-card {
+                padding: 23px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>TrustVault</h1>
-    <h2>Share Document</h2>
 
-    <h3>{{ document.title }}</h3>
+<nav class="navbar">
+    <div class="brand">🔐 TrustVault</div>
 
-    {% if error %}
-        <p style="color: red;">{{ error }}</p>
-    {% endif %}
+    <div class="nav-links">
+        <a href="{% url 'my_documents' %}">My Documents</a>
+        <a href="{% url 'shared_with_me' %}">Shared With Me</a>
+    </div>
+</nav>
 
-    <form method="POST">
-        {% csrf_token %}
+<main class="container">
 
-        <label>Recipient Username:</label><br>
-        <input type="text" name="username" required>
+    <div class="heading">
+        <h1>Share Document</h1>
+        <p>Grant another user controlled access to your document.</p>
+    </div>
 
-        <br><br>
+    <div class="share-card">
 
-        <label>Permission:</label><br>
-        <select name="permission" required>
-            <option value="view">View Only</option>
-            <option value="download">Download</option>
-        </select>
+        <div class="document-box">
+            <div class="document-icon">📄</div>
+            <div>
+                <h3>{{ document.title }}</h3>
+                <p>Selected document</p>
+            </div>
+        </div>
 
-        <br><br>
+        {% if error %}
+            <div class="error">
+                ⚠️ {{ error }}
+            </div>
+        {% endif %}
 
-        <button type="submit">Share Document</button>
-    </form>
+        <form method="POST">
 
-    <br>
+            {% csrf_token %}
 
-    <a href="{% url 'my_documents' %}">Back to My Documents</a>
+            <div class="form-group">
+                <label for="username">Recipient Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter the recipient's username"
+                    required
+                >
+
+                <p class="help-text">
+                    Enter the username of the registered TrustVault user.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="permission">Choose Access Permission</label>
+
+                <select id="permission" name="permission" required>
+                    <option value="view">View Only</option>
+                    <option value="download">Download</option>
+                </select>
+
+                <p class="help-text">
+                    View Only: The recipient can view the document.
+                    Download: The recipient can download the document.
+                </p>
+            </div>
+
+            <button type="submit" class="share-btn">
+                Share Securely →
+            </button>
+
+        </form>
+
+        <div class="security-note">
+            🛡️ <strong>Access Control:</strong>
+            Only the document owner can grant or revoke access.
+            Shared permissions are checked by the server whenever a document is requested.
+        </div>
+
+        <a href="{% url 'my_documents' %}" class="back-link">
+            ← Back to My Documents
+        </a>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    © 2026 TrustVault | Secure Document Management Platform
+</footer>
+
 </body>
 </html>
