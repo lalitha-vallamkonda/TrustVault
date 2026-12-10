@@ -39,8 +39,7 @@ TrustVault is a Django-based secure document management and sharing application.
 
 ### 1. Clone the repository
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+```bashgit clone https://github.com/lalitha-vallamkonda/TrustVault.git
 cd TrustVault
 ```
 
